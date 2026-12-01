@@ -3,7 +3,7 @@
 Local Lean 4 files from Drive/attachments, pushed for public provenance.
 
 Author: Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718).
-These are working skeletons and certificates, not resolutions of open problems.
+These are certificates and one refutation of an encoding, not resolutions of open problems.
 License: Apache-2.0.
 
 ## Built Lean files
@@ -25,11 +25,23 @@ sorry / admit / native_decide / axiom scan, `#print axioms` on every theorem (on
   is a case of the Hodge conjecture. Mathlib has no singular/de Rham cohomology of complex
   projective varieties with a Hodge decomposition, no Chow groups and no cycle class map, so
   that question is not stated here and no theorem here claims it.
+- `FermatQuinticJacobian.lean`: `F₅ = Σ xᵢ⁵` over any commutative ring; `∂ᵢ(xⱼ⁵) = 0` for
+  `j ≠ i`, `∂ᵢ(xᵢ⁵) = 5xᵢ⁴`, `∂ᵢF₅ = 5xᵢ⁴`; over a field with `5 ≠ 0` the partials vanish together
+  only at `0` (`partials_vanish_only_at_zero`), so `V(F₅) ⊂ ℙ⁵` has no singular point (`smooth`).
+- `NewHost.lean`: Euler identity `Σ xᵢ∂ᵢF₅ = 5F₅`; Jacobian isolation; `xᵢ⁴` lies in the
+  Jacobian ideal; the degree-4 monomials with all exponents `≤ 3` number exactly `120`
+  (kernel-checked). The identification of this count with `h³'¹_prim` (Griffiths' residue
+  theorem) is cited, not formalized.
+- `CubicFourfoldHodge.lean`: no axioms. `hodge_of_inputs` derives "every rational (2,2) class is
+  algebraic" from three explicit hypotheses (Beauville–Donagi surjectivity, Lefschetz (1,1) on the
+  Fano variety, algebraicity of the correspondence) on abstract `ℚ`-vector spaces;
+  `surj_needed` shows the surjectivity hypothesis cannot be dropped. This is the logical shape of
+  Zucker's argument, not Zucker's theorem (Mathlib has no cohomology of projective varieties).
 - `NumberTheory/JacobiSymbol.lean`: a thin interface to Mathlib's Jacobi symbol (reciprocity and
   reduction of the top argument).
-- `QuadraticResidues.lean`: header and module docstring only. The text recorded in its single
-  `--` comment line (including a commented-out `axiom polya_vinogradov`) is not Lean code and is
-  not compiled; the module declares nothing.
+- `QuadraticResidues.lean`: Legendre multiplicativity, quadratic reciprocity and Jacobi
+  reciprocity from Mathlib. The earlier `axiom polya_vinogradov` is removed (Pólya–Vinogradov is
+  not in Mathlib and is not stated).
 
 ## historical/
 
