@@ -1,0 +1,16 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Apache License, Version 2.0. See LICENSE.
+# Builds every tracked .lean file of this repository. CI (kernel-certificate.yml) fails if any
+# tracked .lean file is not built, and on any sorry, admit, native_decide or axiom declaration.
+name = "local_hodge_lean_variants"
+version = "0.1.0"
+defaultTargets = ["LocalHodgeLeanVariants"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.30.0-rc1"
+
+[[lean_lib]]
+name = "LocalHodgeLeanVariants"
+roots = ["OpenCase", "QuadraticResidues", "NumberTheory.JacobiSymbol", "FermatQuinticJacobian",
+  "NewHost", "CubicFourfoldHodge"]

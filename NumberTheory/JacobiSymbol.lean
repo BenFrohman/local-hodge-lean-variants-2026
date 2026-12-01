@@ -30,7 +30,7 @@ theorem reciprocity (a b : ℕ) (ha : Odd a) (hb : Odd b) :
 /-- Evaluation reduces via reciprocity and reduction mod the bottom argument. -/
 theorem eval_mod (a : ℤ) (n : ℕ) :
     J a n = J (a % n) n :=
-  jacobiSym.mod_left
+  jacobiSym.mod_left a n
 
 end Jacobi
 end NumberTheory
