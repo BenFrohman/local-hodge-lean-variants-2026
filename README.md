@@ -62,3 +62,13 @@ extension so that every tracked `.lean` file is a built module:
 lake exe cache get
 lake build
 ```
+
+## Semantics lock
+
+`LocalHodge/Semantics.lean` transcribes the kernel-proved statements of Sections 1 to 4 of the
+paper (`paper/Local_Hodge_Lean_Variants_and_Skeletons.tex`, version 1.0.2) and proves
+`intended_correspondence`, their equivalence with the Lean theorems. The author approved it on
+2 December 2026; `truth-gate.lock.json` pins the paper hashes and the Truth gate workflow checks it
+(`scripts/verify_truth_gate.py --require-approved`). Not locked: `h^{3,1}_prim = 120` (cited
+external input), the Jacobian-ring basis, the Jacobian criterion, Zucker's theorem and any case of
+the Hodge conjecture.

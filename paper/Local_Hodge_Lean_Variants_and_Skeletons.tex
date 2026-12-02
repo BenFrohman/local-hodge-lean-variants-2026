@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\sloppy
+
+\title{Local Hodge Lean 4 Variants\\\large Fermat Quintic Jacobian Certificate, Host Certificate, a Conditional Zucker Shape, and a Refuted Open-Case Encoding}
+\author{Benjamin Stanley Frohman\\ \small Independent Researcher, Texas, United States\\ \small ORCID 0009-0006-7068-3718}
+\date{Version 1.0.2, 2 December 2026 (Texas)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note records the Lean~4 modules of \url{https://github.com/BenFrohman/local-hodge-lean-variants-2026}, now all built by an official GitHub Actions run with no \texttt{sorry}, no axiom declarations, and only the standard axioms. They comprise: (i) a proof that the earlier open-case skeleton \texttt{ExtraRational22} is \emph{false as encoded}, so that skeleton could never be completed; (ii) the Jacobian criterion certificate for the Fermat quintic fourfold; (iii) a host certificate (Euler identity, Jacobian ideal, and the count $120$ of degree-$4$ Jacobian-ring monomials); (iv) an axiom-free conditional theorem with the logical shape of Zucker's argument for cubic fourfolds. None of these resolves any case of the Hodge conjecture.
+\end{abstract}
+
+\noindent Copyright (c) 2026 Benjamin Stanley Frohman. This note is licensed under CC BY 4.0; the Lean code is licensed under the Apache License 2.0. DOI \href{https://doi.org/10.5281/zenodo.24730557}{10.5281/zenodo.24730557}.
+
+\paragraph{Corrections to earlier versions.} Earlier versions described \texttt{OpenCase.lean} as an open skeleton with an unfilled witness, \texttt{CubicFourfoldHodge.lean} as resting on named axioms, and \texttt{NewHost.lean} and \texttt{FermatQuinticJacobian.lean} as certificates, while the repository held only placeholders and a truncated file for the latter three and none of them was built by CI. This version replaces all of them by the built modules described below.
+
+\section{OpenCase.lean: the encoding is false}
+The earlier skeleton defined an abstract record \texttt{Fourfold} (types \texttt{Cycle}, \texttt{Class}, a map \texttt{cl}, a class \texttt{h2}, predicates \texttt{isHodge22}, \texttt{isExtra}, and two proof fields: every extra class differs from \texttt{h2}, and every extra class satisfies \texttt{isHodge22}) and the proposition
+\[
+\texttt{ExtraRational22} : \forall X,\ \forall \gamma,\ \texttt{isExtra}(\gamma) \Rightarrow \exists z,\ \texttt{cl}(z) = \gamma .
+\]
+Lean proves \texttt{not\_extraRational22 : \(\neg\)ExtraRational22}: the record with no cycles, classes \texttt{Bool} and the single extra class \texttt{true} satisfies every field, and no cycle maps to \texttt{true}. Nothing in the record ties it to a fourfold, to $H^4(X,\mathbb{Q})$, to the Hodge decomposition or to a cycle class map, so the proposition says nothing about geometry. The geometric question (are the rational $(2,2)$ Hodge classes on a smooth complex projective fourfold, beyond multiples of $h^2$, algebraic?) is a case of the Hodge conjecture and remains \textbf{open}. It cannot be stated faithfully in Lean today: Mathlib has no cohomology of complex projective varieties with its Hodge decomposition, no Chow groups and no cycle class map. A faithful encoding would therefore be a statement of the open conjecture, which this repository neither states nor claims.
+
+\section{FermatQuinticJacobian.lean}
+For $F_5 = \sum_{i=0}^5 x_i^5$ in $R[x_0,\dots,x_5]$ over any commutative ring $R$, Lean proves $\partial_i(x_j^5) = 0$ for $j \ne i$, $\partial_i(x_i^5) = 5x_i^4$ and $\partial_i F_5 = 5x_i^4$ (\texttt{pderiv\_F5}). Over a field $K$ with $5 \neq 0$, the partials vanish simultaneously only at $0$ (\texttt{partials\_vanish\_only\_at\_zero}), so every non-zero point has a non-vanishing partial (\texttt{smooth}). By the Jacobian criterion (cited, not formalized) the hypersurface $V(F_5) \subset \mathbb{P}^5_K$ therefore has no singular point; Lean proves the statement about the partials, not smoothness of a scheme.
+
+\section{NewHost.lean}
+Lean proves the Euler identity $\sum_i x_i\,\partial_i F_5 = 5F_5$ (\texttt{euler}), Jacobian isolation as above, that each $x_i^4$ lies in the Jacobian ideal $(\partial_0F_5,\dots,\partial_5F_5)$ when $5$ is invertible (\texttt{X\_pow\_four\_mem\_jacobianIdeal}), and, by a kernel-checked enumeration, that there are $126$ degree-$4$ monomials in six variables (\texttt{deg4\_monomial\_count}) and exactly $120$ of them have every exponent at most $3$ (\texttt{jacobian\_ring\_deg4\_count}); these $120$ monomials form a basis of the degree-$4$ part of the Jacobian ring $K[x]/(x_0^4,\dots,x_5^4)$ (a standard fact, not formalized). The equality $h^{3,1}_{\mathrm{prim}}(V(F_5)) = 120$ is \emph{cited external input}, not a Lean theorem: it follows from this count, the basis fact above and Griffiths' residue theorem $H^{3,1}_{\mathrm{prim}} \cong (\text{Jacobian ring})_4$, neither of which is formalized. The rational Hodge lattice and the algebraic cycles of $V(F_5)$ are not computed.
+
+\section{CubicFourfoldHodge.lean: a conditional theorem}
+The module declares no axioms. On abstract $\mathbb{Q}$-vector spaces $V$ (standing for $H^4(X,\mathbb{Q})$) and $W$ (standing for $H^2(F,\mathbb{Q})$, $F$ the Fano variety of lines), with subsets of Hodge classes, subspaces of algebraic classes and a linear map $\beta : W \to V$ (standing for the incidence correspondence), \texttt{hodge\_of\_inputs} proves: if every Hodge class of $V$ is $\beta$ of a Hodge class of $W$ (Beauville--Donagi), every Hodge class of $W$ is algebraic (Lefschetz $(1,1)$), and $\beta$ maps algebraic classes to algebraic classes, then every Hodge class of $V$ is algebraic. \texttt{surj\_needed} shows the first hypothesis cannot be dropped. This is the logical shape of Zucker's argument, not Zucker's theorem: the three inputs are hypotheses about abstract spaces, and they are not proved or stated for an actual cubic fourfold.
+
+\section{Other modules}
+\texttt{QuadraticResidues.lean} collects Legendre multiplicativity, quadratic reciprocity and Jacobi reciprocity from Mathlib; the earlier \texttt{axiom polya\_vinogradov} is removed. \texttt{NumberTheory/JacobiSymbol.lean} is a thin interface to Mathlib's Jacobi symbol.
+
+\section{Semantics lock}
+The file \texttt{LocalHodge/Semantics.lean} transcribes the kernel-proved statements of Sections~1--4 directly from the text above, with its own copy of the record of Section~1 and of $F_5$, and proves \texttt{intended\_correspondence}, their equivalence with the Lean theorems named there. It locks only those statements. It does not lock $h^{3,1}_{\mathrm{prim}} = 120$, the basis of the Jacobian ring, the Jacobian criterion, Zucker's theorem or any case of the Hodge conjecture. The author approved the lock on 2 December 2026 (\texttt{truth-gate.lock.json}).
+
+\section{Certificate}
+The official GitHub Actions run 46763643813 on commit \texttt{71582746dc7844ff6a3eece441e82557e1ac1190} (Lean \texttt{v4.30.0-rc1}, Mathlib \texttt{v4.30.0-rc1}) builds all six modules with \texttt{lake build}, finds no \texttt{sorry} and no error in the full build log, checks that every tracked \texttt{.lean} file is built, reports by \texttt{collectAxioms} (the function behind \texttt{\#print axioms}) that all 32 theorems depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (or on no axioms), and replays every module in an external kernel checker. Related records: \href{https://doi.org/10.5281/zenodo.23125636}{10.5281/zenodo.23125636} (cubic fourfold), \href{https://doi.org/10.5281/zenodo.23652990}{10.5281/zenodo.23652990} (Fermat quintic host).
+
+\end{document}

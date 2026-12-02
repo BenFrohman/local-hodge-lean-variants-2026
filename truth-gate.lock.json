@@ -1,0 +1,80 @@
+{
+  "repo": "BenFrohman/local-hodge-lean-variants-2026",
+  "lock_file": "LocalHodge/Semantics.lean",
+  "paper": {
+    "version": "1.0.2",
+    "zenodo_draft": "24730557",
+    "files": {
+      "paper/Local_Hodge_Lean_Variants_and_Skeletons.tex": "d591ae4496961929ebd95ceae4b02e74007f9a0833aac57a653ffd753432d17e",
+      "paper/Local_Hodge_Lean_Variants_and_Skeletons.pdf": "ab59bb879b96caaa046369cc54119fd48f45857c7c34e4ed121c4611190d46b1"
+    }
+  },
+  "locked_statements": {
+    "Section 1": {
+      "quotes": [
+        "Lean proves \\texttt{not\\_extraRational22 : \\(\\neg\\)ExtraRational22}",
+        "and two proof fields: every extra class differs from \\texttt{h2}, and every extra class satisfies \\texttt{isHodge22}"
+      ],
+      "paper_side": [
+        "LocalHodge.Semantics.PExtraRational22"
+      ],
+      "lean": [
+        "OpenCase.not_extraRational22",
+        "LocalHodge.Semantics.extra_iff"
+      ]
+    },
+    "Section 2": {
+      "quotes": [
+        "the partials vanish simultaneously only at $0$ (\\texttt{partials\\_vanish\\_only\\_at\\_zero}), so every non-zero point has a non-vanishing partial (\\texttt{smooth})"
+      ],
+      "paper_side": [
+        "LocalHodge.Semantics.PF5"
+      ],
+      "lean": [
+        "LocalHodge.FermatQuintic.pderiv_F5",
+        "LocalHodge.FermatQuintic.partials_vanish_only_at_zero",
+        "LocalHodge.FermatQuintic.smooth"
+      ]
+    },
+    "Section 3": {
+      "quotes": [
+        "Lean proves the Euler identity $\\sum_i x_i\\,\\partial_i F_5 = 5F_5$ (\\texttt{euler})",
+        "that there are $126$ degree-$4$ monomials in six variables (\\texttt{deg4\\_monomial\\_count}) and exactly $120$ of them have every exponent at most $3$ (\\texttt{jacobian\\_ring\\_deg4\\_count})"
+      ],
+      "paper_side": [
+        "LocalHodge.Semantics.PF5"
+      ],
+      "lean": [
+        "LocalHodge.FermatQuintic.euler",
+        "LocalHodge.FermatQuintic.X_pow_four_mem_jacobianIdeal",
+        "LocalHodge.FermatQuintic.deg4_monomial_count",
+        "LocalHodge.FermatQuintic.jacobian_ring_deg4_count"
+      ]
+    },
+    "Section 4": {
+      "quotes": [
+        "\\texttt{surj\\_needed} shows the first hypothesis cannot be dropped"
+      ],
+      "paper_side": [
+        "LocalHodge.Semantics.paper_claim"
+      ],
+      "lean": [
+        "LocalHodge.CubicFourfold.hodge_of_inputs",
+        "LocalHodge.CubicFourfold.surj_needed"
+      ]
+    }
+  },
+  "correspondence_theorem": "LocalHodge.Semantics.intended_correspondence",
+  "not_claimed": [
+    "h^{3,1}_prim(V(F5)) = 120 (cited external input: Griffiths' residue theorem)",
+    "the 120 monomials form a basis of the degree-4 Jacobian ring (not formalized)",
+    "the Jacobian criterion / smoothness of V(F5) as a scheme",
+    "Zucker's theorem for an actual cubic fourfold",
+    "any case of the Hodge conjecture",
+    "QuadraticResidues.lean and NumberTheory/JacobiSymbol.lean (Mathlib re-exports)"
+  ],
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "approved": true,
+  "approved_by": "Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: 'Yes approve for your entire plan')",
+  "approved_on": "2026-12-02"
+}
