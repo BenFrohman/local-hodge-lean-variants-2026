@@ -8,7 +8,7 @@
 
 \title{Local Hodge Lean 4 Variants\\\large Fermat Quintic Jacobian Certificate, Host Certificate, a Conditional Zucker Shape, and a Refuted Open-Case Encoding}
 \author{Benjamin Stanley Frohman\\ \small Independent Researcher, Texas, United States\\ \small ORCID 0009-0006-7068-3718}
-\date{Version 1.0.2, 2 December 2026 (Texas)}
+\date{Version 1.0.3, December 16, 2026 (Texas)}
 
 \begin{document}
 \maketitle
@@ -17,7 +17,7 @@
 This note records the Lean~4 modules of \url{https://github.com/BenFrohman/local-hodge-lean-variants-2026}, now all built by an official GitHub Actions run with no \texttt{sorry}, no axiom declarations, and only the standard axioms. They comprise: (i) a proof that the earlier open-case skeleton \texttt{ExtraRational22} is \emph{false as encoded}, so that skeleton could never be completed; (ii) the Jacobian criterion certificate for the Fermat quintic fourfold; (iii) a host certificate (Euler identity, Jacobian ideal, and the count $120$ of degree-$4$ Jacobian-ring monomials); (iv) an axiom-free conditional theorem with the logical shape of Zucker's argument for cubic fourfolds. None of these resolves any case of the Hodge conjecture.
 \end{abstract}
 
-\noindent Copyright (c) 2026 Benjamin Stanley Frohman. This note is licensed under CC BY 4.0; the Lean code is licensed under the Apache License 2.0. DOI \href{https://doi.org/10.5281/zenodo.24730557}{10.5281/zenodo.24730557}.
+\noindent Copyright (c) 2026 Benjamin Stanley Frohman. This note is licensed under CC BY 4.0; the Lean code is licensed under the Apache License 2.0. DOI \href{https://doi.org/10.5281/zenodo.25296377}{10.5281/zenodo.25296377}.
 
 \paragraph{Corrections to earlier versions.} Earlier versions described \texttt{OpenCase.lean} as an open skeleton with an unfilled witness, \texttt{CubicFourfoldHodge.lean} as resting on named axioms, and \texttt{NewHost.lean} and \texttt{FermatQuinticJacobian.lean} as certificates, while the repository held only placeholders and a truncated file for the latter three and none of them was built by CI. This version replaces all of them by the built modules described below.
 
@@ -41,7 +41,7 @@ The module declares no axioms. On abstract $\mathbb{Q}$-vector spaces $V$ (stand
 \texttt{QuadraticResidues.lean} collects Legendre multiplicativity, quadratic reciprocity and Jacobi reciprocity from Mathlib; the earlier \texttt{axiom polya\_vinogradov} is removed. \texttt{NumberTheory/JacobiSymbol.lean} is a thin interface to Mathlib's Jacobi symbol.
 
 \section{Semantics lock}
-The file \texttt{LocalHodge/Semantics.lean} transcribes the kernel-proved statements of Sections~1--4 directly from the text above, with its own copy of the record of Section~1 and of $F_5$, and proves \texttt{intended\_correspondence}, their equivalence with the Lean theorems named there. It locks only those statements. It does not lock $h^{3,1}_{\mathrm{prim}} = 120$, the basis of the Jacobian ring, the Jacobian criterion, Zucker's theorem or any case of the Hodge conjecture. The author approved the lock on 2 December 2026 (\texttt{truth-gate.lock.json}).
+The file \texttt{LocalHodge/Semantics.lean} transcribes the kernel-proved statements of Sections~1--4 directly from the text above, with its own copy of the record of Section~1 and of $F_5$, and proves \texttt{intended\_correspondence}, their equivalence with the Lean theorems named there. It locks only those statements. It does not lock $h^{3,1}_{\mathrm{prim}} = 120$, the basis of the Jacobian ring, the Jacobian criterion, Zucker's theorem or any case of the Hodge conjecture.
 
 \section{Certificate}
 The official GitHub Actions run 46763643813 on commit \texttt{71582746dc7844ff6a3eece441e82557e1ac1190} (Lean \texttt{v4.30.0-rc1}, Mathlib \texttt{v4.30.0-rc1}) builds all six modules with \texttt{lake build}, finds no \texttt{sorry} and no error in the full build log, checks that every tracked \texttt{.lean} file is built, reports by \texttt{collectAxioms} (the function behind \texttt{\#print axioms}) that all 32 theorems depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (or on no axioms), and replays every module in an external kernel checker. Related records: \href{https://doi.org/10.5281/zenodo.23125636}{10.5281/zenodo.23125636} (cubic fourfold), \href{https://doi.org/10.5281/zenodo.23652990}{10.5281/zenodo.23652990} (Fermat quintic host).

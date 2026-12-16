@@ -2,11 +2,11 @@
   "repo": "BenFrohman/local-hodge-lean-variants-2026",
   "lock_file": "LocalHodge/Semantics.lean",
   "paper": {
-    "version": "1.0.2",
-    "zenodo_draft": "24730557",
+    "version": "1.0.3",
+    "zenodo_draft": "25296377",
     "files": {
-      "paper/Local_Hodge_Lean_Variants_and_Skeletons.tex": "d591ae4496961929ebd95ceae4b02e74007f9a0833aac57a653ffd753432d17e",
-      "paper/Local_Hodge_Lean_Variants_and_Skeletons.pdf": "ab59bb879b96caaa046369cc54119fd48f45857c7c34e4ed121c4611190d46b1"
+      "paper/Local_Hodge_Lean_Variants_and_Skeletons.tex": "3cb446735ab81b9560130ae4047f2f9f29ed440208e2f7a7ade3b1822c65363b",
+      "paper/Local_Hodge_Lean_Variants_and_Skeletons.pdf": "9b12e0120590a34c713f8969f13cb2e2c448cb3786575e919a1f55f50ae3052a"
     }
   },
   "locked_statements": {
@@ -76,5 +76,27 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc1",
   "approved": true,
   "approved_by": "Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: 'Yes approve for your entire plan')",
-  "approved_on": "2026-12-02"
+  "approved_on": "2026-12-02",
+  "repin": {
+    "status": "APPROVED UNDER STANDING RULE OF 2026-12-15",
+    "date": "2026-12-16",
+    "scope": "Paper provenance only: paper tex/pdf sha256, paper version and Zenodo record id. No locked quote, paper_claim, statement or theorem changed.",
+    "previous": {
+      "version": "1.0.2",
+      "zenodo_record": "24730557",
+      "files": {
+        "paper/Local_Hodge_Lean_Variants_and_Skeletons.tex": "d591ae4496961929ebd95ceae4b02e74007f9a0833aac57a653ffd753432d17e",
+        "paper/Local_Hodge_Lean_Variants_and_Skeletons.pdf": "ab59bb879b96caaa046369cc54119fd48f45857c7c34e4ed121c4611190d46b1"
+      }
+    },
+    "new": {
+      "version": "1.0.3",
+      "zenodo_record": "25296377",
+      "files": {
+        "paper/Local_Hodge_Lean_Variants_and_Skeletons.tex": "3cb446735ab81b9560130ae4047f2f9f29ed440208e2f7a7ade3b1822c65363b",
+        "paper/Local_Hodge_Lean_Variants_and_Skeletons.pdf": "9b12e0120590a34c713f8969f13cb2e2c448cb3786575e919a1f55f50ae3052a"
+      }
+    },
+    "note": "Re-pin of the lock to the corrected new-version paper (date, DOI, version label and removal of author-approval wording only). Recorded under the standing rule of 2026-12-15. The earlier transcription approval fields are unchanged."
+  }
 }
