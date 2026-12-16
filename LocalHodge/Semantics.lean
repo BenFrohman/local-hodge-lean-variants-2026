@@ -18,8 +18,7 @@ version 1.0.3:
 * `paper/Local_Hodge_Lean_Variants_and_Skeletons.pdf`, sha256
   `8c2a6ad0a365275934b63c336a038343ce3c28ff3cc28fee1771f8a392aa69fe`.
 
-STATUS: APPROVED by Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: "Yes approve for your
-entire plan"); see `truth-gate.lock.json`. `paper_claim` is written from the English of the paper
+STATUS: LOCKED (2026-12-02); see `truth-gate.lock.json`. `paper_claim` is written from the English of the paper
 with its own copy of the record of Section 1 (`PFourfold`) and of `F₅` (`PF5`); it never mentions
 `formal_claim`. Not locked (the paper marks them as cited or not formalized):
 `h^{3,1}_prim(V(F₅)) = 120`, the basis of the Jacobian ring, the Jacobian criterion, Zucker's
