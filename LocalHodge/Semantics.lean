@@ -14,9 +14,9 @@ Semantics lock (Truth Gate) for the kernel-proved statements of Sections 1 to 4 
 version 1.0.3:
 
 * `paper/Local_Hodge_Lean_Variants_and_Skeletons.tex`, sha256
-  `3cb446735ab81b9560130ae4047f2f9f29ed440208e2f7a7ade3b1822c65363b`;
+  `0bb1c6f535878ca3851e8f305331a50aa1c31b190487e4ce376e4dfbef4b87f7`;
 * `paper/Local_Hodge_Lean_Variants_and_Skeletons.pdf`, sha256
-  `9b12e0120590a34c713f8969f13cb2e2c448cb3786575e919a1f55f50ae3052a`.
+  `8c2a6ad0a365275934b63c336a038343ce3c28ff3cc28fee1771f8a392aa69fe`.
 
 STATUS: APPROVED by Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: "Yes approve for your
 entire plan"); see `truth-gate.lock.json`. `paper_claim` is written from the English of the paper
@@ -77,7 +77,7 @@ noncomputable def PF5 (R : Type) [CommRing R] : MvPolynomial (Fin 6) R :=
 /-- Paper statement, transcribed directly from the English.
 
 Source: `paper/Local_Hodge_Lean_Variants_and_Skeletons.tex` (version 1.0.3),
-sha256 `3cb446735ab81b9560130ae4047f2f9f29ed440208e2f7a7ade3b1822c65363b`.
+sha256 `0bb1c6f535878ca3851e8f305331a50aa1c31b190487e4ce376e4dfbef4b87f7`.
 
 * Section 1: "Lean proves `not_extraRational22 : ¬ExtraRational22`".
 * Section 2: "over any commutative ring `R`, … `∂ᵢF₅ = 5xᵢ⁴`. Over a field `K` with `5 ≠ 0`, the
