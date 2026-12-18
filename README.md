@@ -25,7 +25,7 @@ sorry / admit / native_decide / axiom scan, `#print axioms` on every theorem (on
   it (cycles, classes, the cycle map and the Hodge predicate are arbitrary), so it admits a
   record with no cycles and one extra class, and the proposition is false. The hole `?z_of` of
   the earlier skeleton therefore cannot be filled.
-  **The geometric question is untouched and remains OPEN**: whether every rational Hodge class
+  The underlying geometric question remains open: whether every rational Hodge class
   of type (2,2) on a smooth complex projective fourfold, beyond multiples of `h²`, is algebraic
   is a case of the Hodge conjecture. Mathlib has no singular/de Rham cohomology of complex
   projective varieties with a Hodge decomposition, no Chow groups and no cycle class map, so
