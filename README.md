@@ -1,5 +1,7 @@
 # Local Hodge Lean Variants 2026
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24190724.svg)](https://doi.org/10.5281/zenodo.24190724)
+
 [![Kernel certificate](https://github.com/BenFrohman/./actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/kernel-certificate.yml) [![Layout and headers](https://github.com/BenFrohman/./actions/workflows/layout.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/layout.yml) [![Lean header](https://github.com/BenFrohman/./actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/lean-header.yml) [![Truth gate](https://github.com/BenFrohman/./actions/workflows/truth-gate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/truth-gate.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
 
 Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718). Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
@@ -76,3 +78,7 @@ paper (`paper/Local_Hodge_Lean_Variants_and_Skeletons.tex`, version 1.0.2) and p
 (`scripts/verify_truth_gate.py --require-locked`). Not locked: `h^{3,1}_prim = 120` (cited
 external input), the Jacobian-ring basis, the Jacobian criterion, Zucker's theorem and any case of
 the Hodge conjecture.
+
+## Citation
+
+Please cite [CITATION.cff](CITATION.cff) and the published Zenodo record: [10.5281/zenodo.24190724](https://doi.org/10.5281/zenodo.24190724).
